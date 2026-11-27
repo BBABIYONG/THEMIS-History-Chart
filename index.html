@@ -70,6 +70,7 @@ const EVENTS = [
   { year: "2028", title: "마스크 각성", tag: "각성" },
   { year: "2028", title: "아멘 각성", desc: "부제 시절, 미사 중 성당 습격 · 신자들 앞에서 외친 기도에 관세음보살이 응답", tag: "각성" },
   { year: "2028", title: "피그말리온, 신변 보호 목적으로 독일 지부 합류", desc: "당시 독일 지부는 각성자 모임 수준으로 추정<br>이후 갈라테이아를 피해 한국 본부로 이동", tag: "테미스" },
+  { year: "2028", date: "2028년 겨울", title: "허밋 각성", tag: "각성" },
 
   // ── 2029
   { year: "2029", title: "THEMIS 설립", desc: "프로토게노이 4인이 설립한 국경 없는 기관 · 초국가 관할권 확보", tag: "설립", key: true },
@@ -90,11 +91,14 @@ const EVENTS = [
   { year: "2029", title: "팽, 테미스 홍콩 3팀 합류", tag: "테미스" },
   { year: "2029", title: "애쉬 테미스 합류", tag: "테미스" },
   { year: "2029", title: "레드 · 뮤트 · 불 각성 · 테미스 합류", tag: "테미스" , guess: true },
+  { year: "2029", date: "2029년 여름", title: "허밋 테미스 합류", tag: "테미스" },
+  { year: "2029", date: "2029년 여름", title: "플로스 각성", tag: "각성" },
   { year: "2029", date: "2029년 후반", title: "가이드 사냥 사건", desc: "상급 이형이 센티넬은 건드리지 않고 가이드만 골라 살해 · 이형이 가이드를 1순위 표적으로 삼는다는 것이 처음 드러남, 가이드 사망률 급증", tag: "사건", key: true },
   { year: "2029", date: "2029년 후반", title: "피피, S급 판정", desc: "가이드 사냥 현장에서 폭주 직전의 센티넬 셋을 혼자 재움", tag: "테미스" },
   { year: "2029", date: "2029년 후반", title: "MUSE 신설", desc: "가이드 사냥 대응으로 독립 부서화 · 가이드 배정 권한을 센티넬 쪽에서 가이드 쪽으로 이관, 첫 권한자 피피<br>같은 회의에서 톡신의 \"가이드에게 무기를 쥐여줘라\" 주장은 보류", tag: "설립", key: true },
   { year: "2029", title: "아멘 사제 서품 · 연말 MUSE 편입", desc: "사목 병행 시도", tag: "테미스" },
   { year: "2029", title: "피그말리온, 갈라테이아에 의해 사망 후 실종", tag: "사건", key: true },
+  { year: "2029", date: "2029년 겨울", title: "오르빗 각성", tag: "각성" },
 
   // ── 2030
   { year: "2030", title: "카산 · 이온 각성 · 테미스 합류", tag: "테미스" },
@@ -106,8 +110,12 @@ const EVENTS = [
   { year: "2030", title: "트러블, 한국 본부 올림피안 팀 합류", tag: "테미스" },
   { year: "2030", title: "스위퍼 테미스 편입", tag: "테미스" },
   { year: "2030", title: "스펙터 창설 (스위퍼)", tag: "설립", key: true },
+  { year: "2030", date: "2030년 봄", title: "오르빗 테미스 합류", tag: "테미스" },
   { year: "2030", date: "2030년 늦봄", title: "메어 각성", tag: "각성" },
+  { year: "2030", date: "2030년 여름", title: "파베 각성", tag: "각성" },
   { year: "2030", date: "2030년 가을", title: "메어, 테미스 독일 지부 등록", tag: "테미스" },
+  { year: "2030", date: "2030년 가을", title: "파베 테미스 합류", tag: "테미스" },
+  { year: "2030", date: "2030년 겨울", title: "플로스 테미스 합류", tag: "테미스" },
 
   // ── 2031
   { year: "2031", title: "팔랑크스 팀 전멸 사건", desc: "키퍼 · 톡신 전락 및 이탈", tag: "사건", key: true },
@@ -167,6 +175,7 @@ const EVENTS = [
   // 작품 시작 시점 (2035)
   { year: "2035", date: "2035.03.08", title: "THEMIS의 XX — 아 망했다", desc: "작품 시작 · THEMIS 의무실<br>헤로인", tag: "현재" },
   { year: "2035", date: "2035.03.14", title: "통제 불가 S급들 — 가이딩 거부", desc: "작품 시작 · MUSE 가이딩룸 앞 복도<br>카산 · 이온 · 모르페오", tag: "현재" },
+  { year: "2035", date: "2035.03.14", title: "THEMIS－WHISTLE — 나는 에이스! · 나는 폐급!", desc: "작품 시작 · 테미스 본부 휘슬팀 제3 훈련실<br>파베 · 오르빗 · 허밋 · 플로스", tag: "현재" },
   { year: "2035", date: "2035.03.15", title: "통제 불가 S급들 — 연쇄 폭주", desc: "작품 시작 · 서울 외곽 산업단지<br>카산 · 이온 · 모르페오", tag: "현재" },
   { year: "2035", date: "2035.04.11", title: "열사병", desc: "작품 시작 · TKH타워 40층 격리병동<br>헤일로", tag: "현재" },
   { year: "2035", date: "2035.06.15", title: "귀소 — 가이드 납치요? · 긴급 가이딩이요?", desc: "작품 시작 · 귀소 지하 심문실 / 압주 외곽 정제소 잔해<br>애쉬 · 레드 · 뮤트 · 불", tag: "현재" },
@@ -206,15 +215,15 @@ const EVENTS = [
 const CHARS = {
   "COUNCIL · THEMIS 최고 수장단": [
     ["코스모스","백윤","프로토게노이 카오스","https://share.crack.wrtn.ai/szbp54"],
-    ["N","■■■■","프로토게노이 닉스","https://share.crack.wrtn.ai/7ugcka"],
+    ["N","■■■■","프로토게노이 닉스","https://share.crack.wrtn.ai/7ugcka","https://share.crack.wrtn.ai/p8hbrri"],
     ["로드","서시찬","프로토게노이 가이아","https://share.crack.wrtn.ai/lknvvk"],
-    ["아이테르","아르준 프라카시","프로토게노이 아이테르","https://share.crack.wrtn.ai/8pzfu55"]
+    ["아이테르","아르준 프라카시","프로토게노이 아이테르","https://share.crack.wrtn.ai/8pzfu55","https://share.crack.wrtn.ai/4cigf41"]
   ],
   "센티넬 · OLYMPIAN": [
-    ["베인","서도혁","올림포스 포세이돈","https://share.crack.wrtn.ai/7ugcka"],
-    ["러스트","반우진","티탄 이아페토스","https://share.crack.wrtn.ai/7ugcka"],
-    ["뱅가드","데이비드 하트","티탄 보레아스","https://share.crack.wrtn.ai/7ugcka"],
-    ["넬","카즈마","타르타로스 타나토스","https://share.crack.wrtn.ai/7ugcka"],
+    ["베인","서도혁","올림포스 포세이돈","https://share.crack.wrtn.ai/7ugcka","https://share.crack.wrtn.ai/p8hbrri"],
+    ["러스트","반우진","티탄 이아페토스","https://share.crack.wrtn.ai/7ugcka","https://share.crack.wrtn.ai/p8hbrri"],
+    ["뱅가드","데이비드 하트","티탄 보레아스","https://share.crack.wrtn.ai/7ugcka","https://share.crack.wrtn.ai/p8hbrri"],
+    ["넬","카즈마","타르타로스 타나토스","https://share.crack.wrtn.ai/7ugcka","https://share.crack.wrtn.ai/p8hbrri"],
     ["베놈","강독무","타르타로스 티폰","https://share.crack.wrtn.ai/0st8oew"],
     ["풀멘","기태온","올림포스 제우스","https://share.crack.wrtn.ai/535jk6u"]
   ],
@@ -226,14 +235,14 @@ const CHARS = {
   ],
   "가이드 · MUSE": [
     ["헤로인","주지호","타르타로스 히프노스","https://share.crack.wrtn.ai/3q7fwr"],
-    ["루멘","라키안 아스테어","티탄 히메로스","https://share.crack.wrtn.ai/7ugcka"],
-    ["피피","필리포 피오레","올림포스 헤스티아","https://share.crack.wrtn.ai/gov6s1"]
+    ["루멘","라키안 아스테어","티탄 히메로스","https://share.crack.wrtn.ai/7ugcka","https://share.crack.wrtn.ai/p8hbrri"],
+    ["피피","필리포 피오레","올림포스 헤스티아","https://share.crack.wrtn.ai/7ugcka","https://share.crack.wrtn.ai/gov6s1"]
   ],
   "가이드 · VESTAL": [
-    ["바인더","린쉬한","올림포스 크라토스","https://share.crack.wrtn.ai/balrte"],
-    ["마운틴","김대철","올림포스 스틱스","https://share.crack.wrtn.ai/balrte"],
-    ["굿독","강아현","타르타로스 케르베로스","https://share.crack.wrtn.ai/balrte"],
-    ["센터","아이 토오루","타르타로스 필로테스","https://share.crack.wrtn.ai/balrte"]
+    ["바인더","린쉬한","올림포스 크라토스","https://share.crack.wrtn.ai/balrte","https://share.crack.wrtn.ai/38ozjkz"],
+    ["마운틴","김대철","올림포스 스틱스","https://share.crack.wrtn.ai/balrte","https://share.crack.wrtn.ai/38ozjkz"],
+    ["굿독","강아현","타르타로스 케르베로스","https://share.crack.wrtn.ai/balrte","https://share.crack.wrtn.ai/38ozjkz"],
+    ["센터","아이 토오루","타르타로스 필로테스","https://share.crack.wrtn.ai/balrte","https://share.crack.wrtn.ai/38ozjkz"]
   ],
   "특수팀 · ZERO": [
     ["프로메테우스","김진묵","티탄 프로메테우스","https://share.crack.wrtn.ai/0st8oew"],
@@ -241,38 +250,44 @@ const CHARS = {
     ["데메테르","동정우","올림포스 데메테르","https://share.crack.wrtn.ai/0st8oew"]
   ],
   "특수팀 · SPECTER": [
-    ["스위퍼","잭슨 블랙우드","타르타로스 네메시스","https://share.crack.wrtn.ai/p08ieh0"],
-    ["레퀴엠","테오도라 마브로스","타르타로스 마카리아","https://share.crack.wrtn.ai/p08ieh0"],
-    ["메어","프리다 힌터베르거","타르타로스 에피알레스","https://share.crack.wrtn.ai/p08ieh0"],
-    ["마스크","아마기 렌","크세노스 이나리","https://share.crack.wrtn.ai/p08ieh0"],
-    ["아멘","한서일","크세노스 관세음보살","https://share.crack.wrtn.ai/p08ieh0"],
-    ["블랭크","요나스 브란트","타르타로스 아이도스","https://share.crack.wrtn.ai/p08ieh0"]
+    ["스위퍼","잭슨 블랙우드","타르타로스 네메시스","https://share.crack.wrtn.ai/p08ieh0","https://share.crack.wrtn.ai/cn7ui1l"],
+    ["레퀴엠","테오도라 마브로스","타르타로스 마카리아","https://share.crack.wrtn.ai/p08ieh0","https://share.crack.wrtn.ai/cn7ui1l"],
+    ["메어","프리다 힌터베르거","타르타로스 에피알레스","https://share.crack.wrtn.ai/p08ieh0","https://share.crack.wrtn.ai/cn7ui1l"],
+    ["마스크","아마기 렌","크세노스 이나리","https://share.crack.wrtn.ai/p08ieh0","https://share.crack.wrtn.ai/cn7ui1l"],
+    ["아멘","한서일","크세노스 관세음보살","https://share.crack.wrtn.ai/p08ieh0","https://share.crack.wrtn.ai/cn7ui1l"],
+    ["블랭크","요나스 브란트","타르타로스 아이도스","https://share.crack.wrtn.ai/p08ieh0","https://share.crack.wrtn.ai/cn7ui1l"]
+  ],
+  "교육팀 · WHISTLE": [
+    ["파베","해여휘","크세노스 케찰코아틀","https://share.crack.wrtn.ai/uzxrz73","https://share.crack.wrtn.ai/1pk9wva"],
+    ["오르빗","히라사 유마","올림포스 아스트라이오스","https://share.crack.wrtn.ai/uzxrz73","https://share.crack.wrtn.ai/1pk9wva"],
+    ["허밋","미켈레 보네티","티탄 코이오스","https://share.crack.wrtn.ai/uzxrz73","https://share.crack.wrtn.ai/1pk9wva"],
+    ["플로스","이든 레드메인","올림포스 헤베","https://share.crack.wrtn.ai/uzxrz73","https://share.crack.wrtn.ai/1pk9wva"]
   ],
   "THEMIS US · CONSENTES": [
-    ["맥퀸","로즈/로빈 테일러","올림포스 헤르마프로디토스","https://share.crack.wrtn.ai/5x7auvn"],
-    ["볼텍스","캘런 언더우드","올림포스 유피테르","https://share.crack.wrtn.ai/5x7auvn"],
-    ["메테오","제이","올림포스 마르스","https://share.crack.wrtn.ai/5x7auvn"],
-    ["데우스","이안 피츠버그","올림포스 불카누스","https://share.crack.wrtn.ai/5x7auvn"],
-    ["그레이","딘 오코넬","올림포스 미네르바","https://share.crack.wrtn.ai/5x7auvn"],
-    ["로드리고","니코","올림포스 바쿠스","https://share.crack.wrtn.ai/5x7auvn"]
+    ["맥퀸","로즈/로빈 테일러","올림포스 헤르마프로디토스","https://share.crack.wrtn.ai/5x7auvn","https://share.crack.wrtn.ai/3uhyty1"],
+    ["볼텍스","캘런 언더우드","올림포스 유피테르","https://share.crack.wrtn.ai/5x7auvn","https://share.crack.wrtn.ai/3uhyty1"],
+    ["메테오","제이","올림포스 마르스","https://share.crack.wrtn.ai/5x7auvn","https://share.crack.wrtn.ai/3uhyty1"],
+    ["데우스","이안 피츠버그","올림포스 불카누스","https://share.crack.wrtn.ai/5x7auvn","https://share.crack.wrtn.ai/3uhyty1"],
+    ["그레이","딘 오코넬","올림포스 미네르바","https://share.crack.wrtn.ai/5x7auvn","https://share.crack.wrtn.ai/3uhyty1"],
+    ["로드리고","니코","올림포스 바쿠스","https://share.crack.wrtn.ai/5x7auvn","https://share.crack.wrtn.ai/3uhyty1"]
   ],
   "THE FORSAKEN · APSU 압주 거주": [
-    ["하트","니콜라이","올림포스 하르모니아 · 이탈자","https://share.crack.wrtn.ai/jhgpjo"],
-    ["리멤버","■■■","타르타로스 레테 · 불명","https://share.crack.wrtn.ai/jhgpjo"],
-    ["피그말리온","빌헬름 아이젠하르트","타르타로스 안테로스 · 불명","https://share.crack.wrtn.ai/jhgpjo"],
-    ["팽","서명월","올림포스 리케이오스 · 전락자","https://share.crack.wrtn.ai/jhgpjo"],
-    ["트러블","케일럽 에반스","타르타로스 데이모스 · 전락자","https://share.crack.wrtn.ai/jhgpjo"],
-    ["모비딕","호세 페레이라","타르타로스 케토스 · 전락자","https://share.crack.wrtn.ai/jhgpjo"],
+    ["하트","니콜라이","올림포스 하르모니아 · 이탈자","https://share.crack.wrtn.ai/jhgpjo","https://share.crack.wrtn.ai/fktyu3x"],
+    ["리멤버","■■■","타르타로스 레테 · 불명","https://share.crack.wrtn.ai/jhgpjo","https://share.crack.wrtn.ai/fktyu3x"],
+    ["피그말리온","빌헬름 아이젠하르트","타르타로스 안테로스 · 불명","https://share.crack.wrtn.ai/jhgpjo","https://share.crack.wrtn.ai/fktyu3x"],
+    ["팽","서명월","올림포스 리케이오스 · 전락자","https://share.crack.wrtn.ai/jhgpjo","https://share.crack.wrtn.ai/fktyu3x"],
+    ["트러블","케일럽 에반스","타르타로스 데이모스 · 전락자","https://share.crack.wrtn.ai/jhgpjo","https://share.crack.wrtn.ai/fktyu3x"],
+    ["모비딕","호세 페레이라","타르타로스 케토스 · 전락자","https://share.crack.wrtn.ai/jhgpjo","https://share.crack.wrtn.ai/fktyu3x"],
     ["애쉬","천해무","크세노스 현무·야차 · 이탈자","https://share.crack.wrtn.ai/j55u8w"],
     ["레드","주호연","크세노스 월하노인 · 이탈자","https://share.crack.wrtn.ai/j55u8w"],
     ["뮤트","처태용","크세노스 처용 · 전락자","https://share.crack.wrtn.ai/j55u8w"],
     ["불","하오하오","크세노스 치우 · 이탈자","https://share.crack.wrtn.ai/j55u8w"],
-    ["키퍼","레비 라자루스","크세노스 티아마트 · 전락자","https://share.crack.wrtn.ai/8pzfu55"],
-    ["톡신","자드 갈라노스","크세노스 요르문간드 · 전락자","https://share.crack.wrtn.ai/8pzfu55"],
-    ["피피","필리포 피오레","올림포스 헤스티아 · 이탈자","https://share.crack.wrtn.ai/8pzfu55"],
-    ["핸섬","디에고 몬테로","타르타로스 하데스 · 이탈자","https://share.crack.wrtn.ai/8pzfu55"],
-    ["하사","우하","크세노스 백택 · 이탈자","https://share.crack.wrtn.ai/8pzfu55"],
-    ["아이테르","아르준 프라카시","프로토게노이 아이테르 · 이탈자","https://share.crack.wrtn.ai/8pzfu55"],
+    ["키퍼","레비 라자루스","크세노스 티아마트 · 전락자","https://share.crack.wrtn.ai/8pzfu55","https://share.crack.wrtn.ai/4cigf41"],
+    ["톡신","자드 갈라노스","크세노스 요르문간드 · 전락자","https://share.crack.wrtn.ai/8pzfu55","https://share.crack.wrtn.ai/4cigf41"],
+    ["피피","필리포 피오레","올림포스 헤스티아 · 이탈자","https://share.crack.wrtn.ai/8pzfu55","https://share.crack.wrtn.ai/4cigf41"],
+    ["핸섬","디에고 몬테로","타르타로스 하데스 · 이탈자","https://share.crack.wrtn.ai/8pzfu55","https://share.crack.wrtn.ai/4cigf41"],
+    ["하사","우하","크세노스 백택 · 이탈자","https://share.crack.wrtn.ai/8pzfu55","https://share.crack.wrtn.ai/4cigf41"],
+    ["아이테르","아르준 프라카시","프로토게노이 아이테르 · 이탈자","https://share.crack.wrtn.ai/8pzfu55","https://share.crack.wrtn.ai/4cigf41"],
     ["비질","서지한","크세노스 이골로낙 · 전락자 · 묵언병원 수간호사","https://share.crack.wrtn.ai/1a1bnl2"],
     ["브레이스","이도윤","크세노스 이골로낙 · 전락자 · 묵언병원 간호사","https://share.crack.wrtn.ai/1a1bnl2"],
     ["엠버","최진혁","크세노스 크투가 · 전락자 · 묵언병원 외상외과 전문의","https://share.crack.wrtn.ai/1a1bnl2"]
@@ -288,7 +303,7 @@ const CHARS = {
     ["칼잠","칸","크세노스 야디스 · 슈브 니구라스","https://share.crack.wrtn.ai/k2odhxv"],
     ["스티처","제온","크세노스 아스가르드 · 오딘","https://share.crack.wrtn.ai/dq20np"],
     ["칼레이도스코프","스빅","크세노스 아스가르드 · 로키","https://share.crack.wrtn.ai/dq20np"],
-    ["영하","영하","크세노스 백택","https://share.crack.wrtn.ai/8pzfu55"],
+    ["영하","영하","크세노스 백택","https://share.crack.wrtn.ai/8pzfu55","https://share.crack.wrtn.ai/4cigf41"],
     ["네임리스","무명(無名)","크세노스 이골로낙 · 묵언병원 환자번호 000","https://share.crack.wrtn.ai/1a1bnl2"]
   ]
 };
@@ -317,6 +332,7 @@ const TEAMS = [
   { label: "VESTAL",      group: "가이드 · VESTAL",            words: ["베스탈"] },
   { label: "ZERO",        group: "특수팀 · ZERO",              words: ["ZERO팀"] },
   { label: "SPECTER",     group: "특수팀 · SPECTER",           words: ["스펙터"] },
+  { label: "WHISTLE",     group: "교육팀 · WHISTLE",            words: ["휘슬팀"] },
   { label: "CONSENTES",   group: "THEMIS US · CONSENTES",      words: ["콘센테스"] },
   { label: "APSU",        group: "THE FORSAKEN · APSU 압주 거주", words: ["압주", "알렉토", "귀소", "명경당"] },
   { label: "도시 밖",      group: "THE FORSAKEN · 도시 밖 거주",  words: [] },
@@ -325,6 +341,10 @@ const TEAMS = [
 
 /* 코드네임 영문 표기 — 캐릭터 카드 기준 (빈칸 = 아직 확인 안 됨) */
 const EN = {
+  "파베": "PAVÉ",
+  "오르빗": "ORBIT",
+  "허밋": "HERMIT",
+  "플로스": "FLOS",
   "코스모스": "COSMOS",
   "N": "N",
   "로드": "LORD",
@@ -604,6 +624,10 @@ const TODO = [
   .roster .chat span{display:inline-block;transition:transform .2s}
   .roster .chat:hover{background:var(--ink);color:var(--paper)}
   .roster .chat:hover span{transform:translate(2px,-2px)}
+  .roster .links{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:4px;margin-top:12px}
+  .roster .links .chat{margin-top:0;justify-content:space-between}
+  .roster .chat.safe{color:var(--sub);border-color:var(--sub);border-style:dashed}
+  .roster .chat.safe:hover{background:var(--sub);color:var(--paper);border-style:solid}
   .roster button:hover b{background:var(--ink);color:var(--paper)}
   .roster b{font-size:16px;font-weight:700;padding:0 2px;margin-left:-2px;transition:.1s}
   .roster small{display:block;font-size:12.5px;color:var(--sub)}
@@ -1129,10 +1153,10 @@ $("#roster").innerHTML = `
   <div class="fold"><div class="fold-in">
   ${Object.entries(CHARS).map(([group, arr], i) => `
     <h5 class="mono"><i>${String(i + 1).padStart(2, "0")} /</i>${group}</h5>
-    <div class="grid">${arr.map(([c, r, d, url], k) => `
+    <div class="grid">${arr.map(([c, r, d, url, safe], k) => `
       <div class="ch" style="animation-delay:${Math.min(k * 30, 400)}ms">
         <button data-c="${c}" title="${c} 연혁만 보기"><b>${c}</b>${EN[c] ? `<span class="en">${EN[c]}</span>` : ""}${r ? `<small>${r}</small>` : ""}${d ? `<div class="dt">${d}</div>` : ""}</button>
-        ${url ? `<a class="chat" href="${url}" target="_blank" rel="noopener" title="${c} 캐릭터 챗 열기">CHAT<span>↗</span></a>` : ""}
+        ${url || safe ? `<div class="links">${url ? `<a class="chat" href="${url}" target="_blank" rel="noopener" title="${c} 캐릭터 챗 열기">CHAT<span>↗</span></a>` : ""}${safe ? `<a class="chat safe" href="${safe}" target="_blank" rel="noopener" title="${c} 세이프티 버전 열기">SAFE<span>↗</span></a>` : ""}</div>` : ""}
       </div>`).join("")}
     </div>`).join("")}
   </div></div>`;
