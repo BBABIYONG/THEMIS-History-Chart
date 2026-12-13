@@ -1254,9 +1254,9 @@ if (IS_JA) {
   const H = (sel, html) => { const el = document.querySelector(sel); if (el) el.innerHTML = html; };
   const P = (sel, txt) => { const el = document.querySelector(sel); if (el) el.placeholder = txt; };
   H(".back", "← THEMIS年表へ"); document.querySelector(".back").href = "index.html?lang=ja";
-  H(".title p", "自分のキャラクターの記録をTHEMIS年表に挟み込み、推しと過ごした年代記を画像で保存できます。");
+  H(".title p", "ペルソナの記録をTHEMIS年表に挟み込み、推しと過ごした年代記を画像で保存できます。");
   H('#howto li[data-step="0"]', '<i>01</i><b>推しを選ぶ</b><span>推しを選ぶと、そのキャラクターの年表が表示されます</span><em class="mono"></em>');
-  H('#howto li[data-step="2"]', '<i>02</i><b>自分の記録を入れる</b><span>年表の＋の位置をタップして、自分のキャラクターの記録を挟み込みます</span><em class="mono"></em>');
+  H('#howto li[data-step="2"]', '<i>02</i><b>ペルソナの記録を入れる</b><span>年表の＋の位置をタップして、ペルソナの記録を挟み込みます</span><em class="mono"></em>');
   H('#howto li[data-step="save"]', '<i>03</i><b>画像を保存</b><span>右のプレビューを確認して保存すれば完了</span><em class="mono"></em>');
   H(".notice span", "入力した内容は<b>このブラウザにのみ</b>保存され、どこにも送信されません。閲覧履歴を消したり端末を変えたりすると消えるので、<b>バックアップ</b>タブでバックアップコードをコピーしておいてください。");
   H(".fav-count", '推し <b id="favN">0</b> / 6');
@@ -1264,20 +1264,20 @@ if (IS_JA) {
   secs0[0].querySelector(".hint").innerHTML = "一緒に表示するキャラクターを選んでください。最大6人まで選べます。横の数字は年表に登場する記録の数です。";
   H("#favTlBox summary b", "選んだキャラクターの年表");
   H(".grp-tools", '<span>チーム別一覧</span><span><button id="grpOpen">すべて開く</button> / <button id="grpClose">すべて閉じる</button></span>');
-  secs0[1].querySelector(".sec-h .mono").textContent = "自分のキャラクター";
+  secs0[1].querySelector(".sec-h .mono").textContent = "ペルソナ";
   secs0[1].querySelectorAll(".f > span")[0].textContent = "コードネーム *";
   secs0[1].querySelectorAll(".f > span")[1].textContent = "英語表記（任意）";
   P("#pName", "例：ステラ");
-  secs0[2].querySelector(".sec-h .mono").textContent = "自分の記録";
+  secs0[2].querySelector(".sec-h .mono").textContent = "ペルソナの記録";
   secs0[2].querySelector(".hint").innerHTML = "① 種類を選び ② 下の年表で<b>時期の位置をタップしてから</b> ③ 内容を書けばOKです。年は位置をタップすると自動で決まります。";
   const sl = secs0[2].querySelectorAll(".slot-label");
   sl[0].textContent = "記録の種類";
   sl[1].innerHTML = "いつ <em>— 年表の<b>＋の位置</b>をタップして選んでください</em>";
   sl[2].innerHTML = "時期 <em>（任意）— タップして入れるか、直接入力してください</em>";
-  H('#typeSeg [data-v="char"]', "✦ 自分のキャラ"); H('#typeSeg [data-v="event"]', "◇ 出来事・その他");
+  H('#typeSeg [data-v="char"]', "✦ ペルソナ"); H('#typeSeg [data-v="event"]', "◇ 出来事・その他");
   H("#hintSlots p", "<b>年を選ぶ必要はありません。</b>下の年表で<b>＋ ここに入れる</b>をタップすると、年と順番が一度に決まります。");
   H("#hintSlots button", "閉じる");
-  H(".slot-legend", "<span>● 年表の記録</span><span>○ 選んだ推しの登場</span><span>✦◇ 自分の記録</span>");
+  H(".slot-legend", "<span>● 年表の記録</span><span>○ 選んだ推しの登場</span><span>✦◇ ペルソナの記録</span>");
   P("#eWhen", "例：晩春、3月、開門直後");
   secs0[2].querySelectorAll("label.f > span")[0].textContent = "内容 *";
   secs0[2].querySelectorAll("label.f > span")[1].textContent = "説明（任意）";
@@ -1286,8 +1286,8 @@ if (IS_JA) {
   H("#eAdd", "+ 記録を追加"); H("#eCancel", "編集をキャンセル");
   secs0[3].querySelector(".sec-h .mono").textContent = "画像設定";
   const op = secs0[3].querySelectorAll(".opt > span");
-  op[0].innerHTML = "周辺の出来事<small>自分の記録の前後に表示する年表の記録数</small>";
-  op[1].innerHTML = "自分の記録を強調<small>✦マークと太字で区別</small>";
+  op[0].innerHTML = "周辺の出来事<small>ペルソナの記録の前後に表示する年表の記録数</small>";
+  op[1].innerHTML = "ペルソナの記録を強調<small>✦マークと太字で区別</small>";
   H('#markSeg [data-v="1"]', "表示"); H('#markSeg [data-v="0"]', "非表示");
   secs0[4].querySelector(".sec-h .mono").textContent = "バックアップ";
   secs0[4].querySelector(".hint").innerHTML = "別の端末に移したり保管したりする場合は、コードをコピーしておいてください。貼り付けて読み込めば元に戻ります。";
@@ -1348,7 +1348,7 @@ function fillAfter(keep){
 }
 function renderSlots(scroll){
   const Y = $("#eYear").value, cur = +$("#eAfter").value;
-  const t = $("#eTitle").value.trim() || (curType === "event" ? tr("새 사건", "新しい出来事") : tr("내 기록", "自分の記録"));
+  const t = $("#eTitle").value.trim() || (curType === "event" ? tr("새 사건", "新しい出来事") : tr("내 기록", "ペルソナの記録"));
   const sym = curType === "event" ? "◇" : "✦";
   const favRes = S.favs.map(n => [n, nameRe(n)]);
   const txt = e => e.title + " " + (e.spoiler ? "" : strip(e.desc));
@@ -1402,8 +1402,8 @@ function setType(t){
   curType = t;
   document.querySelectorAll("#typeSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === t));
   $("#typeHint").textContent = t === "char"
-    ? tr("내 캐릭터의 각성·합류·이탈 같은 기록이에요. 굵은 글씨와 ✦로 표시돼요.", "自分のキャラクターの覚醒・合流・離脱などの記録です。太字と✦で表示されます。")
-    : tr("세계관 사건, 내 설정 속 사건, 다른 인물 이야기 등. 연혁표 기록처럼 섞이고 ◇로만 살짝 구분돼요.", "世界観の出来事、自分の設定内の出来事、他の人物の話など。年表の記録と並び、◇で控えめに区別されます。");
+    ? tr("내 캐릭터의 각성·합류·이탈 같은 기록이에요. 굵은 글씨와 ✦로 표시돼요.", "ペルソナの覚醒・合流・離脱などの記録です。太字と✦で表示されます。")
+    : tr("세계관 사건, 내 설정 속 사건, 다른 인물 이야기 등. 연혁표 기록처럼 섞이고 ◇로만 살짝 구분돼요.", "世界観の出来事、ペルソナの設定内の出来事、他の人物の話など。年表の記録と並び、◇で控えめに区別されます。");
   $("#eTitle").placeholder = t === "char" ? tr("예: 스텔라 각성 · MUSE 배속", "例：ステラ覚醒・MUSE配属") : tr("예: 서울 남부 균열 확장 사건", "例：ソウル南部の亀裂拡大事件");
   if (typeof renderSlots === "function") renderSlots();
 }
@@ -1707,7 +1707,7 @@ function draw(){
   // 본문
   if (!L.length) {
     ctx.fillStyle = C.faint; ctx.font = font(400, 18, KR);
-    ctx.fillText(tr("왼쪽에서 내 기록을 추가하거나 최애를 골라 주세요.", "左側で自分の記録を追加するか、推しを選んでください。"), PAD, 400);
+    ctx.fillText(tr("왼쪽에서 내 기록을 추가하거나 최애를 골라 주세요.", "左側でペルソナの記録を追加するか、推しを選んでください。"), PAD, 400);
   }
   let yearTop = null;
   const flushLine = (yEnd) => { if (yearTop != null) { ctx.fillStyle = C.ink; ctx.fillRect(LINE_X, yearTop, 1, yEnd - yearTop); } };
@@ -1777,7 +1777,7 @@ function draw(){
   if (typeof updateTabSubs === "function") updateTabSubs();
   if (typeof updateHowto === "function") updateHowto();
   const mineN = rows.filter(r => r.kind === "mine" || r.kind === "evt").length, favN = rows.filter(r => r.kind === "fav").length;
-  $("#pvInfo").textContent = tr(`내 기록 ${mineN} · 최애 기록 ${favN}`, `自分の記録 ${mineN} · 推しの記録 ${favN}`);
+  $("#pvInfo").textContent = tr(`내 기록 ${mineN} · 최애 기록 ${favN}`, `ペルソナの記録 ${mineN} · 推しの記録 ${favN}`);
   $("#saveImg").style.display = "none";
 }
 
@@ -1830,7 +1830,7 @@ $("#saveBtn").onclick = () => {
 
 /* ───────── 시작 ───────── */
 // ───────── 탭 ─────────
-const TABS = IS_JA ? [["Favorites", "推し"], ["Persona", "キャラ"], ["Records", "記録"], ["Options", "設定"], ["Backup", "保管"]]
+const TABS = IS_JA ? [["Favorites", "推し"], ["Persona", "ペルソナ"], ["Records", "記録"], ["Options", "設定"], ["Backup", "保管"]]
                    : [["Favorites", "최애"], ["Persona", "내 캐릭터"], ["Records", "기록"], ["Options", "설정"], ["Backup", "백업"]];
 const secs = [...document.querySelectorAll("#tabsCol > section.sec")];
 let curTab = 0;
@@ -1875,7 +1875,7 @@ function popHint(id, key, where){
   let el = document.getElementById(id);
   if (!el) {
     el = document.createElement("div"); el.id = id; el.className = "hint-pop arrow";
-    el.innerHTML = `<span>✦</span><p>${tr("<b>처음이신가요?</b> 먼저 <b>최애</b>를 골라 보세요. 고른 캐릭터의 연표를 보면서 내 기록을 넣을 수 있어요.", "<b>はじめてですか？</b>まずは<b>推し</b>を選んでみてください。選んだキャラクターの年表を見ながら、自分の記録を入れられます。")}</p><button aria-label="${tr("닫기", "閉じる")}">${tr("닫기", "閉じる")}</button>`;
+    el.innerHTML = `<span>✦</span><p>${tr("<b>처음이신가요?</b> 먼저 <b>최애</b>를 골라 보세요. 고른 캐릭터의 연표를 보면서 내 기록을 넣을 수 있어요.", "<b>はじめてですか？</b>まずは<b>推し</b>を選んでみてください。選んだキャラクターの年表を見ながら、ペルソナの記録を入れられます。")}</p><button aria-label="${tr("닫기", "閉じる")}">${tr("닫기", "閉じる")}</button>`;
     where.prepend(el);
   }
   el.hidden = false;
@@ -1910,7 +1910,7 @@ boot();
 if (document.fonts) document.fonts.ready.then(draw);
 // 일본어: 캔버스에 쓸 글자의 글꼴 조각을 미리 불러와서 다시 그림
 if (IS_JA && document.fonts && document.fonts.load) {
-  const txt = EVENTS.map(e => e.title + strip(e.desc)).join("") + Object.values(YEAR_NOTE).join("") + "推定周辺の出来事追加左側で自分の記録を追加するか推しを選んでくださいほか人亀裂年目元年";
+  const txt = EVENTS.map(e => e.title + strip(e.desc)).join("") + Object.values(YEAR_NOTE).join("") + "推定周辺の出来事追加左側でペルソナの記録を追加するか推しを選んでくださいほか人亀裂年目元年";
   Promise.all([300, 400, 500, 700].map(w => document.fonts.load(`${w} 16px "Noto Sans JP"`, txt))).then(draw).catch(() => {});
 }
 </script>
