@@ -7,7 +7,7 @@
 <title>THEMIS 연혁</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Sans+JP:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
 /* 연표 데이터 (data.js 내용을 그대로 넣음) */
 /* =========================================================
@@ -423,15 +423,355 @@ const TODO = [
 ];
 
 </script>
+<script>
+/* 일본어 번역 (ja.js 내용을 그대로 넣음) */
+/* ───────── 일본어 번역 데이터 ─────────
+   한국어 데이터(data.js)는 그대로 두고, 일본어를 고르면 이 내용으로 바꿔서 보여줌.
+   EVENTS는 한국어 제목을 열쇠로 씀 → 한국어 제목을 고치면 여기 열쇠도 같이 고쳐야 함.
+   여기에 없는 항목은 한국어로 그대로 나옴. */
+
+/* 언어 고르기: ?lang=ja → 저장값 → 브라우저 언어 */
+const LANG = (() => {
+  let l = null;
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "ja" || q === "ko") { l = q; localStorage.setItem("themis-lang", q); }
+    else l = localStorage.getItem("themis-lang");
+  } catch (e) {}
+  if (!l) l = /^ja/i.test(navigator.language || "") ? "ja" : "ko";
+  return l;
+})();
+const IS_JA = LANG === "ja";
+const tr = (ko, ja) => IS_JA ? ja : ko;
+document.documentElement.lang = LANG;
+
+const JA = {
+  /* 코드네임 → [일본어 코드네임, 일본어 본명] */
+  NAMES: {
+    "코스모스": ["コスモス", "ペク・ユン"],
+    "N": ["N", "■■■■"],
+    "로드": ["ロード", "ソ・シチャン"],
+    "아이테르": ["アイテール", "アルジュン・プラカシュ"],
+    "베인": ["ヴェイン", "ソ・ドヒョク"],
+    "러스트": ["ラスト", "パン・ウジン"],
+    "뱅가드": ["ヴァンガード", "デイビッド・ハート"],
+    "넬": ["ネル", "カズマ"],
+    "베놈": ["ヴェノム", "カン・ドクム"],
+    "풀멘": ["フルメン", "キ・テオン"],
+    "헤일로": ["ヘイロー", "ユン・ジェイ"],
+    "카산": ["カッサン", "ソン・ヨハン"],
+    "이온": ["イオン", "ソ・テユン"],
+    "모르페오": ["モルフェオ", "イ・ヒョンガン"],
+    "헤로인": ["ヘロイン", "チュ・ジホ"],
+    "루멘": ["ルーメン", "ラキアン・アステア"],
+    "피피": ["フィフィ", "フィリッポ・フィオーレ"],
+    "바인더": ["バインダー", "リン・シューハン"],
+    "마운틴": ["マウンテン", "キム・デチョル"],
+    "굿독": ["グッドドッグ", "カン・アヒョン"],
+    "센터": ["センター", "アイ・トオル"],
+    "프로메테우스": ["プロメテウス", "キム・ジンムク"],
+    "아트로포스": ["アトロポス", "イム・シウォン"],
+    "데메테르": ["デメテル", "トン・ジョンウ"],
+    "스위퍼": ["スウィーパー", "ジャクソン・ブラックウッド"],
+    "레퀴엠": ["レクイエム", "テオドラ・マヴロス"],
+    "메어": ["メアー", "フリーダ・ヒンターベルガー"],
+    "마스크": ["マスク", "アマギ・レン"],
+    "아멘": ["アーメン", "ハン・ソイル"],
+    "블랭크": ["ブランク", "ヨナス・ブラント"],
+    "파베": ["パヴェ", "ヘ・ヨフィ"],
+    "오르빗": ["オービット", "ヒラサ・ユウマ"],
+    "허밋": ["ハーミット", "ミケーレ・ボネッティ"],
+    "플로스": ["フロス", "エデン・レッドメイン"],
+    "맥퀸": ["マックイーン", "ローズ／ロビン・テイラー"],
+    "볼텍스": ["ヴォルテックス", "キャレン・アンダーウッド"],
+    "메테오": ["メテオ", "ジェイ"],
+    "데우스": ["デウス", "イアン・ピッツバーグ"],
+    "그레이": ["グレイ", "ディーン・オコンネル"],
+    "로드리고": ["ロドリゴ", "ニコ"],
+    "하트": ["ハート", "ニコライ"],
+    "리멤버": ["リメンバー", "■■■"],
+    "피그말리온": ["ピグマリオン", "ヴィルヘルム・アイゼンハルト"],
+    "팽": ["ファング", "ソ・ミョンウォル"],
+    "트러블": ["トラブル", "ケイレブ・エヴァンス"],
+    "모비딕": ["モビー・ディック", "ホセ・ペレイラ"],
+    "애쉬": ["アッシュ", "チョン・ヘム"],
+    "레드": ["レッド", "チュ・ホヨン"],
+    "뮤트": ["ミュート", "チョ・テヨン"],
+    "불": ["ブル", "ハオハオ"],
+    "키퍼": ["キーパー", "レヴィ・ラザルス"],
+    "톡신": ["トクシン", "ザド・ガラノス"],
+    "핸섬": ["ハンサム", "ディエゴ・モンテロ"],
+    "하사": ["ツインズ", "ウハ"],
+    "비질": ["ヴィジル", "ソ・ジハン"],
+    "브레이스": ["ブレイス", "イ・ドユン"],
+    "엠버": ["エンバー", "チェ・ジンヒョク"],
+    "모스": ["モス", "ペク・ドダム"],
+    "비아": ["ビア", "■■■"],
+    "샌즈": ["サンズ", "ソ・ウンギョル"],
+    "체르노": ["チェルノ", "カン・ムク"],
+    "바다이빨": ["海牙", "海緑（ヘロク）"],
+    "칼잠": ["刀蚕", "カン"],
+    "스티처": ["スティッチャー", "ジェオン"],
+    "칼레이도스코프": ["カレイドスコープ", "スヴィク"],
+    "영하": ["ヨンハ", "ヨンハ"],
+    "네임리스": ["ネームレス", "ムメイ（無名）"]
+  },
+  /* 한자 코드네임 읽는 법 (인물 목록에 같이 표시) */
+  READ: { "海牙": "シートゥース", "刀蚕": "アイアン・コクーン" },
+
+  /* 한국어 제목 → [일본어 제목, 일본어 설명] */
+  EVENTS: {
+    "개문(開門)": ["開門", "世界各地で次元の亀裂が同時に発生し、異形が流出<br>同時期にごく少数の人類が覚醒・軍警の対応は失敗"],
+    "코스모스 각성": ["コスモス覚醒", "亀裂発生の初日に覚醒"],
+    "베인 · 뱅가드 · 피피 · 러스트 각성": ["ヴェイン・ヴァンガード・フィフィ・ラスト覚醒"],
+    "N, 겨울 한강변에서 발견": ["N、冬の漢江のほとりで発見される"],
+    "키퍼 · 톡신 · 아이테르 각성": ["キーパー・トクシン・アイテール覚醒"],
+    "모비딕 · 리멤버 · 피그말리온 각성": ["モビー・ディック・リメンバー・ピグマリオン覚醒"],
+    "프로메테우스 · 베놈 각성": ["プロメテウス・ヴェノム覚醒"],
+    "로드 · 풀멘 · 헤일로 각성": ["ロード・フルメン・ヘイロー覚醒"],
+    "애쉬 각성": ["アッシュ覚醒"],
+    "체르노 각성": ["チェルノ覚醒", "その後テミスに合流して活動するも離脱 — 合流・離脱の時期は不明"],
+    "레퀴엠 각성": ["レクイエム覚醒", "その後、亀裂の被災地を巡り、無報酬で湯灌・納棺を行う"],
+    "마스크 각성": ["マスク覚醒"],
+    "아멘 각성": ["アーメン覚醒", "助祭時代、ミサの最中に聖堂が襲撃される・信徒の前で叫んだ祈りに観世音菩薩が応えた"],
+    "피그말리온, 신변 보호 목적으로 독일 지부 합류": ["ピグマリオン、身辺保護のためドイツ支部に合流", "当時のドイツ支部は覚醒者の集まり程度だったと推定<br>その後、ガラテイアを避けて韓国本部へ移動"],
+    "허밋 각성": ["ハーミット覚醒"],
+    "THEMIS 설립": ["THEMIS設立", "プロトゲノイ4人が設立した国境なき機関・超国家的な管轄権を確保"],
+    "베인 · 뱅가드 · 피피, 창립기 테미스 합류": ["ヴェイン・ヴァンガード・フィフィ、創立期のテミスに合流"],
+    "키퍼 · 톡신, 창립기 테미스 합류": ["キーパー・トクシン、創立期のテミスに合流"],
+    "러스트, 수개월 후 테미스 입사": ["ラスト、数か月後にテミスへ入社"],
+    "루멘 각성 · 테미스 편입": ["ルーメン覚醒・テミスに編入"],
+    "아이테르 테미스 합류": ["アイテール、テミスに合流", "プロトゲノイ判定・理事会直属に配置"],
+    "헤로인 각성 · 테미스 합류": ["ヘロイン覚醒・テミスに合流"],
+    "바인더 각성": ["バインダー覚醒", "開門1年目の覚醒"],
+    "하사 각성 (백택 각인)": ["ツインズ覚醒（白沢の刻印）"],
+    "스위퍼 각성": ["スウィーパー覚醒", "PMC任務中に民間人の虐殺を再び目撃したことがきっかけ"],
+    "트러블 · 팽 각성": ["トラブル・ファング覚醒"],
+    "모비딕, 테미스 한국 본부 합류": ["モビー・ディック、テミス韓国本部に合流"],
+    "피그말리온 테미스 합류": ["ピグマリオン、テミスに合流"],
+    "리멤버 테미스 합류": ["リメンバー、テミスに合流", "実際には■■が身柄を確保（研究所と推定）"],
+    "트러블, 테미스 미국 지부 합류": ["トラブル、テミス・アメリカ支部に合流"],
+    "팽, 테미스 홍콩 3팀 합류": ["ファング、テミス香港第3チームに合流"],
+    "애쉬 테미스 합류": ["アッシュ、テミスに合流"],
+    "레드 · 뮤트 · 불 각성 · 테미스 합류": ["レッド・ミュート・ブル覚醒・テミスに合流"],
+    "허밋 테미스 합류": ["ハーミット、テミスに合流"],
+    "플로스 각성": ["フロス覚醒"],
+    "가이드 사냥 사건": ["ガイド狩り事件", "上級異形がセンチネルには手を出さず、ガイドだけを選んで殺害・異形がガイドを最優先の標的とすることが初めて判明し、ガイドの死亡率が急増"],
+    "피피, S급 판정": ["フィフィ、S級判定", "ガイド狩りの現場で、暴走寸前のセンチネル3人を一人で眠らせた"],
+    "MUSE 신설": ["MUSE新設", "ガイド狩りへの対応として独立部署化・ガイドの配属権限をセンチネル側からガイド側へ移管、初代権限者はフィフィ<br>同じ会議でのトクシンの「ガイドに武器を持たせろ」という主張は保留"],
+    "아멘 사제 서품 · 연말 MUSE 편입": ["アーメン、司祭に叙階・年末にMUSEへ編入", "司牧との両立を試みる"],
+    "피그말리온, 갈라테이아에 의해 사망 후 실종": ["ピグマリオン、ガラテイアにより死亡後に失踪"],
+    "오르빗 각성": ["オービット覚醒"],
+
+    "카산 · 이온 각성 · 테미스 합류": ["カッサン・イオン覚醒・テミスに合流"],
+    "아트로포스 각성": ["アトロポス覚醒"],
+    "마운틴 각성": ["マウンテン覚醒"],
+    "바인더 한국 입국 · 테미스 한국 본부 합류": ["バインダー、韓国に入国・テミス韓国本部に合流"],
+    "프로메테우스, ZERO팀 팀장 부임": ["プロメテウス、ZEROチームのチーム長に就任"],
+    "하트 각성 · 콘센테스 합류": ["ハート覚醒・コンセンテスに合流", "ヴォルテックスの提案で覚醒直後に合流・コンセンテスはTHEMIS US（アメリカ支部）所属<br>覚醒時期は29〜30年の間"],
+    "트러블, 한국 본부 올림피안 팀 합류": ["トラブル、韓国本部オリンピアンチームに合流"],
+    "스위퍼 테미스 편입": ["スウィーパー、テミスに編入"],
+    "스펙터 창설 (스위퍼)": ["スペクター創設（スウィーパー）"],
+    "오르빗 테미스 합류": ["オービット、テミスに合流"],
+    "메어 각성": ["メアー覚醒"],
+    "파베 각성": ["パヴェ覚醒"],
+    "메어, 테미스 독일 지부 등록": ["メアー、テミス・ドイツ支部に登録"],
+    "파베 테미스 합류": ["パヴェ、テミスに合流"],
+    "플로스 테미스 합류": ["フロス、テミスに合流"],
+    "팔랑크스 팀 전멸 사건": ["ファランクスチーム全滅事件", "キーパー・トクシンの転落および離脱"],
+    "아트로포스, ZERO팀 부팀장 부임": ["アトロポス、ZEROチームの副チーム長に就任"],
+    "아멘 환속 신청 · 스펙터 상주 파견": ["アーメン、還俗を申請・スペクターへ常駐派遣", "司牧との両立ができず還俗を申請・誰も志願しなかったポストへ派遣され、理由は「賭けに負けた」とだけ語る"],
+    "휘슬팀 신설": ["ホイッスルチーム新設", "テミス内の教育チーム"],
+    "블랭크 각성": ["ブランク覚醒"],
+    "넬, 시설 탈출 후 테미스 편입": ["ネル、施設から脱出しテミスに編入", "テミスの管轄権確立以前に日本で進められていた人工覚醒者製造計画 — 管轄強化による閉鎖の途中で脱出"],
+    "모르페오 각성 · 테미스 합류": ["モルフェオ覚醒・テミスに合流"],
+    "샌즈 각성": ["サンズ覚醒"],
+    "압주 조성": ["アプス造成", "キーパーが亀裂の境界に基盤を築き、管理者として定着"],
+    "모비딕, 올림피안 임무 중 실종 · 전락": ["モビー・ディック、オリンピアンの任務中に失踪・転落"],
+    "트러블 전락 증세 발현 · 이탈 후 전락": ["トラブル、転落の兆候が発現・離脱後に転落"],
+    "알렉토 창설": ["アレクト創設", "アプスに流れ着いたモビー・ディックが提案を受けて創設"],
+    "모비딕, 전락한 트러블 회수 · 압주 합류": ["モビー・ディック、転落したトラブルを回収・アプスに合流"],
+    "애쉬 전락 · 압주 합류": ["アッシュ転落・アプスに合流", "半異形化"],
+    "뮤트 전락 · 압주 합류": ["ミュート転落・アプスに合流", "アッシュが救出"],
+    "비질 · 브레이스 · 엠버, 압주에서 실종": ["ヴィジル・ブレイス・エンバー、アプスで失踪"],
+    "마스크, 테미스 일본 지부 등록": ["マスク、テミス日本支部に登録"],
+    "블랭크, 오스트리아 지부 자진 등록 · 스펙터 배속": ["ブランク、オーストリア支部に自ら登録・スペクターに配属"],
+    "감전주의 — 위험한 짝사랑": ["感電注意 — 危険な片想い", "作品開始・社員食堂<br>フルメン"],
+    "감전주의 — 위태로운 연인": ["感電注意 — 危うい恋人", "作品開始・キ・テオンのペントハウス<br>フルメン"],
+    "삼켜진 자들 — 뮤즈팀": ["呑まれた者たち — ミューズチーム", "作品開始・テミス本部ミューズチーム<br>ヴィジル・ブレイス・エンバー・ネームレス"],
+
+    "베스탈 설립": ["ベスタル設立"],
+    "굿독 각성": ["グッドドッグ覚醒", "ベスタル創設の瞬間に覚醒"],
+    "하사, 이형전 치명상 · 압주 합류": ["ツインズ、異形戦で致命傷・アプスに合流", "白沢（ヨンハ）が分離・<b>明鏡堂開業</b>"],
+    "아이테르 이탈 · 압주 합류": ["アイテール離脱・アプスに合流", "「思想の違い」を公言して離脱"],
+    "피그말리온 이탈 · 압주 합류": ["ピグマリオン離脱・アプスに合流", "個人的な目的でアプスへ・アレクト初のガイドとして合流"],
+    "테미스 홍콩 지부 재앙": ["テミス香港支部の惨事", "香港支部第3チームに人的被害・ファング転落"],
+    "레드 · 불 이탈 · 압주 합류": ["レッド・ブル離脱・アプスに合流"],
+    "레퀴엠 테미스 등록 · 장의사 겸직": ["レクイエム、テミスに登録・葬儀屋を兼業"],
+    "레퀴엠 스펙터 합류": ["レクイエム、スペクターに合流"],
+    "메어 정식 요원 임용": ["メアー、正式要員に任用"],
+    "마스크 스펙터 편입": ["マスク、スペクターに編入", "変身能力の管理という名目"],
+    "아멘 환속 · 독신 의무 관면 완료": ["アーメン還俗・独身義務の免除が完了"],
+    "귀소 창설 (애쉬)": ["帰巣創設（アッシュ）"],
+    "센터 각성": ["センター覚醒"],
+    "핸섬 각성 · 테미스 거부 · 압주 합류": ["ハンサム覚醒・テミスを拒否・アプスに合流"],
+    "리멤버 알렉토 합류": ["リメンバー、アレクトに合流"],
+    "팽, 전락 후 압주 유입 · 보호": ["ファング、転落後アプスに流入・保護"],
+    "하트 이탈 · 압주 합류": ["ハート離脱・アプスに合流"],
+    "샌즈 이탈": ["サンズ離脱"],
+    "메어 스펙터 자원 · 본부 전출": ["メアー、スペクターに志願・本部へ転属"],
+    "데메테르 각성 · ZERO팀 합류": ["デメテル覚醒・ZEROチームに合流"],
+    "피피 이탈 · 압주 재합류": ["フィフィ離脱・アプスに再合流", "ファランクスチーム全滅事件の隠蔽を知り離脱"],
+    "특급 이형 최초 목격": ["特級異形の初目撃", "海牙・刀蚕・スティッチャー・カレイドスコープ"],
+    "THEMIS의 XX — 아 망했다": ["THEMISのXX — あ、詰んだ", "作品開始・THEMIS医務室<br>ヘロイン"],
+    "통제 불가 S급들 — 가이딩 거부": ["制御不能なS級たち — ガイディング拒否", "作品開始・MUSEガイディングルーム前の廊下<br>カッサン・イオン・モルフェオ"],
+    "THEMIS－WHISTLE — 나는 에이스! · 나는 폐급!": ["THEMIS－WHISTLE — 私はエース！・私は落ちこぼれ！", "作品開始・テミス本部ホイッスルチーム第3訓練室<br>パヴェ・オービット・ハーミット・フロス"],
+    "통제 불가 S급들 — 연쇄 폭주": ["制御不能なS級たち — 連鎖暴走", "作品開始・ソウル郊外の工業団地<br>カッサン・イオン・モルフェオ"],
+    "열사병": ["熱射病", "作品開始・TKHタワー40階隔離病棟<br>ヘイロー"],
+    "귀소 — 가이드 납치요? · 긴급 가이딩이요?": ["帰巣 — ガイド拉致ですか？・緊急ガイディングですか？", "作品開始・帰巣地下の尋問室 / アプス郊外の精製所跡<br>アッシュ・レッド・ミュート・ブル"],
+    "THEMIS의 XX — 그게 어때서": ["THEMISのXX — それが何か", "作品開始・MUSEガイディングルームの廊下<br>ヘロイン"],
+    "가이드 급구 — 나는 가이드!": ["ガイド急募 — 私はガイド！", "作品開始・THEMIS韓国本部27階<br>N・ヴェイン・ラスト・ヴァンガード・ネル・ルーメン・フィフィ"],
+    "THEMIS를 위한 안내자 — 신규 각성자가 되었다": ["THEMISのための案内者 — 新規覚醒者になった", "作品開始・THEMIS韓国本部理事室<br>コスモス"],
+    "개판 5분 전 — 스펙터팀 입성 · 이탈자": ["カオス5分前 — スペクターチーム入城・離脱者", "作品開始・スペクターオフィス / 作戦車両<br>スウィーパー・レクイエム・メアー・マスク・アーメン・ブランク"],
+    "인두겁 · 애시르 — 관객": ["人の皮・アース神族 — 観客", "作品開始・アプス下層区域のサーカステント<br>スティッチャー（縫製師）・カレイドスコープ（万華鏡）"],
+    "긴급 가이딩 — 나는 저등급 신규센티넬": ["緊急ガイディング — 私は低等級の新人センチネル", "作品開始・TKH本部3階大講義室<br>バインダー・マウンテン・グッドドッグ・センター"],
+    "APSU의 XX — 보조배터리 · 유희거리": ["APSUのXX — モバイルバッテリー・遊び道具", "作品開始・アプス近郊の廃工場の外れ<br>サンズ"],
+    "긴급 가이딩 — 나는 베테랑 실전센티넬": ["緊急ガイディング — 私はベテラン実戦センチネル", "作品開始・ソウル郊外の工業団地の空き地<br>バインダー・マウンテン・グッドドッグ・センター"],
+    "가이드 급구 — 나는 빌런!": ["ガイド急募 — 私はヴィラン！", "作品開始・THEMIS本部地下7階隔離区域<br>N・ヴェイン・ラスト・ヴァンガード・ネル・ルーメン・フィフィ"],
+    "빌런 대환영 — 맞잡은 손": ["ヴィラン大歓迎 — 繋いだ手", "作品開始・アプス行きの廃トンネル<br>キーパー・トクシン・フィフィ・ハンサム・ツインズ・アイテール・ヨンハ"],
+    "언제나 압주는 흐림 뒤 흐림 — 세상에 공짜는 없다 · 죽은줄 알았더니": ["今日もアプスは曇りのち曇り — この世にタダのものはない・死んだと思っていたのに", "作品開始・管理者執務室 / 浸水区域7番水路<br>ハート・リメンバー・ピグマリオン・ファング・トラブル・モビー・ディック"],
+
+    "현재 (균열 8년차)": ["現在（亀裂8年目）"],
+    "베놈, ZERO팀 팀장 부임": ["ヴェノム、ZEROチームのチーム長に就任"],
+    "프로메테우스, ZERO팀 부팀장으로 이동": ["プロメテウス、ZEROチームの副チーム長に異動"],
+    "아트로포스, ZERO팀 팀원으로 이동": ["アトロポス、ZEROチームのメンバーに異動"],
+    "ZERO부터 — 새로운 팀장님": ["ZEROから — 新しいチーム長", "作品開始・THEMIS本部地下3階ZEROブリーフィングルーム<br>ヴェノム・プロメテウス・アトロポス・デメテル・モス・ビア"],
+    "미국에서 온 꼴통들 — 미국이 뭐 대수냐 · 제가 출장을요?": ["アメリカから来た問題児たち — アメリカが何だってんだ・私が出張ですか？", "作品開始・仁川空港<br>マックイーン・ヴォルテックス・メテオ・デウス・グレイ・ロドリゴ"],
+    "빌런 대환영 — 버려진 자들의 도시": ["ヴィラン大歓迎 — 見捨てられた者たちの都市", "作品開始・アプス最深部の管理室<br>キーパー・トクシン・フィフィ・ハンサム・ツインズ・アイテール・ヨンハ"],
+    "삼켜진 자들 — 묵언병원": ["呑まれた者たち — 黙言病院", "作品開始・黙言病院ロビー<br>ヴィジル・ブレイス・エンバー・ネームレス"],
+    "ZERO부터 — 크라토스를 찾아서": ["ZEROから — クラトスを探して", "作品開始・九老の廃工業団地第3区域<br>ヴェノム・プロメテウス・アトロポス・デメテル・モス・ビア"],
+    "인두겁 · 애시르 — 연구원": ["人の皮・アース神族 — 研究員", "作品開始・テミス本部B3隔離研究棟<br>スティッチャー（縫製師）・カレイドスコープ（万華鏡）"],
+    "인두겁 · 외신 — 주거 침입": ["人の皮・外なる神 — 住居侵入", "作品開始・自宅<br>海牙・刀蚕"],
+    "인두겁 · 외신 — 유람선 침입": ["人の皮・外なる神 — 遊覧船侵入", "作品開始・太平洋近海の遊覧船<br>海牙・刀蚕"]
+  },
+
+  ERAS: {
+    "01": ["開門", "元年", "亀裂・異形の出現、最初の覚醒。軍警の対応は失敗。"],
+    "02": ["設立", "1〜2年目", "プロトゲノイ4人がTHEMISを設立、超国家的な管轄権を確保。"],
+    "03": ["体制構築", "3〜4年目", "支部・職級・MUSEを構築。下級異形が減少し、「危機は終わった」との世論が広がる。"],
+    "04": ["表面上の安定", "5〜7年目", "上級異形が出現し、ヴィランへの転向が増加。派閥対立は水面下へ。"],
+    "05": ["崩壊の兆し", "8年目 — NOW", "8〜10年目に突入。表面上の安定が崩れ始めた。",
+           ["上級異形の急増", "転落者の発生率上昇", "ZEROチームの稼働率が飽和", "ヴェノム、ZEROチームへ転入"]]
+  },
+  YEAR_NOTE: { "2028": "開門元年", "2029": "テミス設立・MUSE新設", "2032": "アプス造成・アレクト創設",
+               "2033": "ベスタル新設", "2034": "帰巣創設", "2036": "現在" },
+  /* 미확인 목록 — 한국어 대상 → [대상, 미확인 사항] */
+  TODO: {
+    "모스": ["モス", "覚醒時期・離脱時期が未確認"],
+    "체르노": ["チェルノ", "テミスへの合流・離脱時期が未確認"],
+    "맥퀸 · 볼텍스 · 메테오 · 데우스 · 그레이 · 로드리고": ["マックイーン・ヴォルテックス・メテオ・デウス・グレイ・ロドリゴ", "THEMIS US所属 — 年代記録が未確認"],
+    "비질 · 브레이스 · 엠버": ["ヴィジル・ブレイス・エンバー", "2032年のアプス失踪以降、転落時期が未確認"],
+    "네임리스": ["ネームレス", "黙言病院への入院時期が未確認・患者番号000"],
+    "비아": ["ビア", "記録抹消"]
+  },
+  STATUS: { "조사 중": "調査中", "열람 불가": "閲覧不可", "조회 요청": "照会依頼" },
+  TAGS: { "각성": "覚醒", "테미스": "テミス", "압주": "アプス", "설립": "設立", "사건": "事件", "현재": "現在" },
+  GROUPS: {
+    "COUNCIL · THEMIS 최고 수장단": "COUNCIL · THEMIS最高首脳陣",
+    "센티넬 · OLYMPIAN": "センチネル · OLYMPIAN",
+    "센티넬 · PHALANX": "センチネル · PHALANX",
+    "가이드 · MUSE": "ガイド · MUSE",
+    "가이드 · VESTAL": "ガイド · VESTAL",
+    "특수팀 · ZERO": "特殊チーム · ZERO",
+    "특수팀 · SPECTER": "特殊チーム · SPECTER",
+    "교육팀 · WHISTLE": "教育チーム · WHISTLE",
+    "THEMIS US · CONSENTES": "THEMIS US · CONSENTES",
+    "THE FORSAKEN · APSU 압주 거주": "THE FORSAKEN · アプス在住",
+    "THE FORSAKEN · 도시 밖 거주": "THE FORSAKEN · 都市の外在住",
+    "THE TRESPASSERS · 이형": "THE TRESPASSERS · 異形"
+  },
+  /* 팀 필터에서 팀 자체를 가리키는 단어 */
+  WORDS: { "프로토게노이": "プロトゲノイ", "THEMIS 설립": "THEMIS設立", "올림피안": "オリンピアン", "팔랑크스": "ファランクス",
+           "MUSE": "MUSE", "베스탈": "ベスタル", "ZERO팀": "ZEROチーム", "스펙터": "スペクター", "휘슬팀": "ホイッスルチーム",
+           "콘센테스": "コンセンテス", "압주": "アプス", "알렉토": "アレクト", "귀소": "帰巣", "명경당": "明鏡堂", "특급 이형": "特級異形" },
+  /* 각인 문구 — 긴 말부터 바꿈 */
+  DEITY: [
+    ["묵언병원 수간호사", "黙言病院の看護師長"], ["묵언병원 외상외과 전문의", "黙言病院の外傷外科専門医"],
+    ["묵언병원 간호사", "黙言病院の看護師"], ["묵언병원 환자번호 000", "黙言病院 患者番号000"],
+    ["프로토게노이", "プロトゲノイ"], ["올림포스", "オリンポス"], ["타르타로스", "タルタロス"], ["크세노스", "クセノス"], ["티탄", "ティターン"],
+    ["이탈자", "離脱者"], ["전락자", "転落者"], ["불명", "不明"],
+    ["슈브 니구라스", "シュブ＝ニグラス"], ["헤르마프로디토스", "ヘルマプロディートス"], ["관세음보살", "観世音菩薩"],
+    ["케찰코아틀", "ケツァルコアトル"], ["아스트라이오스", "アストライオス"], ["요르문간드", "ヨルムンガンド"],
+    ["아스가르드", "アースガルズ"], ["엔네아드", "エネアド"], ["월하노인", "月下老人"], ["에피알레스", "エピアルテス"],
+    ["하르모니아", "ハルモニア"], ["프로메테우스", "プロメテウス"], ["아트로포스", "アトロポス"], ["오케아노스", "オケアノス"],
+    ["케르베로스", "ケルベロス"], ["이아페토스", "イアペトス"], ["리케이오스", "リュカイオス"], ["티아마트", "ティアマト"],
+    ["이골로낙", "イゴーロナク"], ["포세이돈", "ポセイドン"], ["히프노스", "ヒュプノス"], ["히메로스", "ヒメロス"],
+    ["헤스티아", "ヘスティア"], ["필로테스", "ピロテース"], ["데메테르", "デメテル"], ["네메시스", "ネメシス"],
+    ["마카리아", "マカリア"], ["아이도스", "アイドース"], ["유피테르", "ユーピテル"], ["불카누스", "ウルカヌス"],
+    ["미네르바", "ミネルウァ"], ["안테로스", "アンテロース"], ["오이지스", "オイジュス"], ["에레보스", "エレボス"],
+    ["아이테르", "アイテール"], ["보레아스", "ボレアス"], ["타나토스", "タナトス"], ["헬리오스", "ヘリオス"],
+    ["코이오스", "コイオス"], ["크라토스", "クラトス"], ["데이모스", "デイモス"], ["크투가", "クトゥグア"],
+    ["카오스", "カオス"], ["가이아", "ガイア"], ["아폴론", "アポロン"], ["헤카테", "ヘカテー"], ["스틱스", "ステュクス"],
+    ["이나리", "稲荷"], ["마르스", "マールス"], ["바쿠스", "バッカス"], ["케토스", "ケートス"], ["하데스", "ハデス"],
+    ["르뤼에", "ルルイエ"], ["야디스", "ヤディス"], ["다곤", "ダゴン"], ["오딘", "オーディン"], ["로키", "ロキ"],
+    ["닉스", "ニュクス"], ["티폰", "テュポーン"], ["제우스", "ゼウス"], ["헤베", "ヘーベー"], ["레테", "レーテー"],
+    ["현무", "玄武"], ["야차", "夜叉"], ["처용", "処容"], ["치우", "蚩尤"], ["백택", "白沢"], ["세트", "セト"], ["비아", "ビアー"]
+  ],
+  SEASON: [["년 ", "年"], ["년", "年"], ["늦봄", "晩春"], ["봄", "春"], ["여름", "夏"], ["가을", "秋"], ["겨울", "冬"],
+           ["후반", "後半"], ["하반기", "下半期"], ["상반기", "上半期"], ["초", "初め"]]
+};
+
+/* 일본어일 때 데이터 바꾸기 (화면 그리기 전에 한 번) */
+const KO2JA = {}, JA2KO = {};
+Object.entries(JA.NAMES).forEach(([k, [j]]) => { KO2JA[k] = j; JA2KO[j] = k; });
+const toLangName = n => IS_JA ? (KO2JA[n] || n) : (JA2KO[n] || n);   // 저장된 최애 이름을 지금 언어로
+(function applyJA(){
+  if (!IS_JA) return;
+  const rep = (s, list) => list.reduce((a, [k, v]) => a.split(k).join(v), s);
+  EVENTS.forEach(e => {
+    const t = JA.EVENTS[e.title];
+    if (t) { e.ko = e.title; e.title = t[0]; if (t[1] !== undefined) e.desc = t[1]; }
+    // 등장인물 줄: 이름 중간에서 줄이 바뀌지 않게
+    if (e.desc && e.desc.startsWith("作品開始")) {
+      const i = e.desc.lastIndexOf("<br>");
+      if (i > 0) e.desc = e.desc.slice(0, i + 4) + e.desc.slice(i + 4).split("・").map(n => `<span class="nw">${n}</span>`).join("・");
+    }
+    if (e.date) e.date = rep(e.date, JA.SEASON);
+  });
+  Object.keys(YEAR_NOTE).forEach(y => { if (JA.YEAR_NOTE[y]) YEAR_NOTE[y] = JA.YEAR_NOTE[y]; });
+  ERAS.forEach(er => {
+    const t = JA.ERAS[er.no]; if (!t) return;
+    er.ko = t[0]; er.span = t[1]; er.desc = t[2]; if (t[3]) er.alert = t[3];
+  });
+  TODO.forEach(row => {
+    const t = JA.TODO[row[0]]; if (t) { row[0] = t[0]; row[1] = t[1]; }
+    if (JA.STATUS[row[2]]) row[2] = JA.STATUS[row[2]];
+  });
+  const newChars = {}, newEN = {};
+  Object.entries(CHARS).forEach(([g, arr]) => {
+    newChars[JA.GROUPS[g] || g] = arr.map(c => {
+      const n = JA.NAMES[c[0]], out = [...c];
+      if (n) { out[0] = n[0]; out[1] = n[1]; }
+      if (out[2]) out[2] = rep(out[2], JA.DEITY);
+      if (EN[c[0]]) newEN[out[0]] = EN[c[0]];
+      return out;
+    });
+  });
+  Object.keys(CHARS).forEach(k => delete CHARS[k]); Object.assign(CHARS, newChars);
+  Object.keys(EN).forEach(k => delete EN[k]); Object.assign(EN, newEN);
+  TEAMS.forEach(t => { if (t.label === "도시 밖") t.label = "都市の外"; t.group = JA.GROUPS[t.group] || t.group; t.words = t.words.map(w => JA.WORDS[w] || w); });
+})();
+
+</script>
 <style>
-  :root{
+  :root{--kr:"Noto Sans KR";
     --paper:#e4e3df; --ink:#111112; --sub:#5d5d60; --faint:#a9a8a4; --hair:#c4c3be;
     --mono:"JetBrains Mono",ui-monospace,monospace;
-    --disp:"Space Grotesk","Noto Sans KR",sans-serif;
+    --disp:"Space Grotesk",var(--kr),sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--ink);font-family:"Noto Sans KR",sans-serif;font-weight:400;
+  body{background:var(--paper);color:var(--ink);font-family:var(--kr),sans-serif;font-weight:400;
        line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
   /* 종이 질감 */
   body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.13;mix-blend-mode:multiply;
@@ -492,7 +832,7 @@ const TODO = [
                   background:var(--paper);padding:0 18px;position:relative;z-index:1}
   .group-head .yr.alt{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
   .group-head .meta{margin-top:12px;display:flex;gap:14px;align-items:center;background:var(--paper);padding:0 12px;position:relative;z-index:1}
-  .group-head .meta .note{font-family:"Noto Sans KR";font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:none}
+  .group-head .meta .note{font-family:var(--kr);font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:none}
   .group-head .tog{font-family:var(--mono);font-size:13px;width:18px}
   .group-head::before{content:"";position:absolute;left:0;right:0;top:calc(46px + clamp(60px,9vw,104px) * .46);height:1px;background:var(--ink)}
   .group-head .deco{position:absolute;font-family:var(--mono);font-size:10px;color:var(--sub);top:20px}
@@ -619,6 +959,7 @@ const TODO = [
   .roster .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));column-gap:28px}
   .roster .ch{position:relative;border-top:1px solid var(--hair);display:flex;align-items:flex-start;gap:8px}
   .roster button{all:unset;cursor:pointer;display:block;padding:11px 0 10px;flex:1;min-width:0}
+  .roster .rd{font-size:11px;color:var(--sub);margin-left:2px;font-weight:400}
   .roster .chat{flex:none;margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink);
                 text-decoration:none;border:1px solid var(--ink);padding:3px 7px 2px;display:inline-flex;gap:4px;align-items:center;
                 transition:background .15s,color .15s}
@@ -657,7 +998,7 @@ const TODO = [
   .ev.key .desc{margin-top:2px;line-height:1.6}   /* 주요 사건 설명은 제목에 붙여서 */
   .ev::after{width:46px}
   .ev .meta{gap:12px}
-  .ev .meta .when{color:var(--ink);text-transform:none;letter-spacing:0;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;
+  .ev .meta .when{color:var(--ink);text-transform:none;letter-spacing:0;font-family:var(--kr),sans-serif;font-size:11.5px;
                   background:rgba(17,17,18,.06);padding:1px 7px;line-height:1.5}
   .ev h3{margin-top:7px;line-height:1.55;font-size:16.5px}
   .ev.key h3{line-height:1.9}
@@ -759,7 +1100,7 @@ const TODO = [
   .spy-item small{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;line-height:1.45;color:var(--sub);max-height:0;opacity:0;
                   overflow:hidden;white-space:normal;word-break:keep-all;max-width:128px;
                   transition:max-height .5s,opacity .4s .1s,margin .5s}
-  .spy-item small .nt{display:block;font-family:"Noto Sans KR",sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--sub)}
+  .spy-item small .nt{display:block;font-family:var(--kr),sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--sub)}
   .spy-item:hover b{color:var(--ink)}
   .spy-item.on::before{opacity:1;transform:scale(2.1);animation:spyStar 9s ease-in-out infinite}
   .spy-item.on::after{opacity:.35;transform:scale(1)}
@@ -777,6 +1118,14 @@ const TODO = [
 
   /* ───────── PERSONAL EDITION 링크 ───────── */
   .tl-right{display:flex;align-items:baseline;gap:16px}
+  html[lang="ja"]{--kr:"Noto Sans JP","Noto Sans KR"}
+  html[lang="ja"] body, html[lang="ja"] body *{word-break:normal;line-break:strict}
+  .roster .en{display:inline-block}
+  .nw{white-space:nowrap}
+  .lang{display:inline-flex;align-items:baseline;gap:6px;font-size:11px;letter-spacing:.04em;color:var(--sub)}
+  .lang button{all:unset;cursor:pointer;color:var(--faint);padding:2px 0;border-bottom:1px solid transparent}
+  .lang button:hover{color:var(--ink)}
+  .lang button.on{color:var(--ink);border-bottom-color:var(--ink)}
   .pe-link{color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:3px 9px;transition:.15s}
   .pe-link:hover{background:var(--ink);color:var(--paper)}
   .pe-band{display:block;margin-top:28px;border:1px solid var(--ink);padding:18px 22px;text-decoration:none;color:var(--ink);transition:.2s}
@@ -791,7 +1140,7 @@ const TODO = [
   .ev.guess h3,.ev.key.guess h3,.ev.key.guess.anim h3,.ev.key.guess.anim.in h3{
     display:inline;background:rgba(17,17,18,.1)!important;color:var(--ink)!important;padding:2px 8px;font-weight:500;
     box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.9}
-  .ev .gs{background:rgba(17,17,18,.10);color:var(--ink);padding:1px 7px;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;
+  .ev .gs{background:rgba(17,17,18,.10);color:var(--ink);padding:1px 7px;font-family:var(--kr),sans-serif;font-size:11.5px;
           font-weight:500;letter-spacing:0;text-transform:none;line-height:1.5}
   .gs-legend{margin-left:14px;display:inline-flex;align-items:center;gap:6px;color:var(--sub)}
   .gs-legend i{display:inline-block;width:18px;height:10px;background:rgba(17,17,18,.12)}
@@ -860,7 +1209,8 @@ const TODO = [
   <header class="hero">
     <div class="topline">
       <b>THEMIS / ARCHIVE</b>
-      <span class="tl-right"><span class="mono">Chronicle · Vol.<span id="volNo"></span></span>
+      <span class="tl-right"><span class="lang" id="lang"><button type="button" data-l="ko">한국어</button><span>/</span><button type="button" data-l="ja">日本語</button></span>
+        <span class="mono">Chronicle · Vol.<span id="volNo"></span></span>
         <a class="pe-link mono" href="persona.html">Personal Edition →</a></span>
     </div>
 
@@ -955,14 +1305,36 @@ const TODO = [
 const $ = s => document.querySelector(s);
 const SYM = { "각성":"✦", "테미스":"●", "압주":"◑", "설립":"■", "사건":"✕", "현재":"◇" };
 const sym = t => SYM[t] || "○";
+const tagName = t => IS_JA ? (JA.TAGS[t] || t) : t;
 
 const years = [...new Set(EVENTS.map(e => e.year))];
 $("#siteTitle").textContent = SITE.title;
-$("#siteSub").textContent = "균열 원년(2028)부터 현재까지 — THEMIS · 압주 · 이형 관련 주요 기록 열람본.";
+$("#siteSub").textContent = tr("균열 원년(2028)부터 현재까지 — THEMIS · 압주 · 이형 관련 주요 기록 열람본.", "亀裂元年（2028）から現在まで — THEMIS・アプス・異形に関する主要記録の閲覧版。");
 $("#yFrom").textContent = years[0];
 $("#yTo").textContent = years[years.length - 1];
 $("#volNo").textContent = String(EVENTS.length).padStart(3, "0");
-document.title = SITE.title + " 연혁";
+document.title = SITE.title + tr(" 연혁", " 年表");
+// 언어 선택
+document.querySelectorAll("#lang button").forEach(b => {
+  b.classList.toggle("on", b.dataset.l === LANG);
+  b.onclick = () => {
+    if (b.dataset.l === LANG) return;
+    try { localStorage.setItem("themis-lang", b.dataset.l); } catch (e) {}
+    const u = new URL(location.href); u.searchParams.set("lang", b.dataset.l); location.href = u.href;
+  };
+});
+if (IS_JA) {
+  $("#q").placeholder = "コードネーム・本名・出来事で検索";
+  $(".gs-legend").lastChild.textContent = "推定記録";
+  $("#order .lbl").textContent = "古い順";
+  $("#fold").textContent = "すべて閉じる";
+  $(".pe-band b").textContent = "自分のキャラクターを年表に入れてみる →";
+  $(".pe-band small").textContent = "自分のキャラクターの記録をTHEMIS年表に挟み込み、推しと過ごした年代記を画像で保存できます。";
+  $(".fan-note").innerHTML = '非公式ファンサイト・原作：Crack（クラック）AIチャット <b>THEMIS</b> シリーズ・内容が100%正確でない場合があります。 <button type="button" class="ntc-open" data-notice>ご利用案内</button><span class="fan-contact">お問い合わせ · X @a1ette</span>';
+  $("#toTop").setAttribute("aria-label", "トップへ");
+  $("#spy").setAttribute("aria-label", "年代へ移動");
+  document.querySelectorAll(".pe-link, .pe-band").forEach(a => a.href = "persona.html?lang=ja");
+}
 
 let activeTag = null, activeTeam = null, newestFirst = false;
 
@@ -971,7 +1343,7 @@ const chips = $("#chips");
 const mkChip = name => {
   const b = document.createElement("button");
   b.className = "chip" + (name === null ? " on" : "");
-  b.textContent = name === null ? "[ 전체 ]" : `${sym(name)} ${name}`;
+  b.textContent = name === null ? tr("[ 전체 ]", "[ すべて ]") : `${sym(name)} ${tagName(name)}`;
   b.onclick = () => {
     if (activeTag === name) return;
     activeTag = name;
@@ -1026,14 +1398,14 @@ const moveTeamInd = makeInd(teamRow);
 
 // 이름이 단어로 들어 있는지 (로드 ≠ 로드리고, 불 ≠ 통불스급)
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const nameRe = n => new RegExp(`(^|[\\s·,(\\/—])${esc(n)}(?=$|[\\s·,)\\/—이가의은는을를와과도])`);
+const nameRe = n => new RegExp(`(^|[\\s·・,、(（\\/—「])${esc(n)}(?=$|[\\s·・,、)）\\/—」이가의은는을를와과도のにがはをとへで\u4e00-\u9fff])`);
 function inTeam(e, t){
   const text = e.title + " " + (e.spoiler ? "" : strip(e.desc || ""));
   if (t.words.some(w => text.includes(w))) return true;
   return (CHARS[t.group] || []).some(([c]) => nameRe(c).test(text));
 }
 
-const strip = h => h.replace(/<[^>]*>/g, "");
+const strip = h => h.replace(/<[^>]*>/g, " ");
 const ALL_CHARS = Object.values(CHARS).flat();
 const UNIQUE = new Set(ALL_CHARS.map(c => c[0])).size;
 
@@ -1058,7 +1430,7 @@ function render(){
     if (activeTag && e.tag !== activeTag) return false;
     if (activeTeam && !inTeam(e, activeTeam)) return false;
     if (!terms.length) return true;
-    const text = (e.title + " " + (e.spoiler ? "" : strip(e.desc || "")) + " " + (e.date || "") + " " + e.year + "년").toLowerCase();
+    const text = (e.title + " " + (e.spoiler ? "" : strip(e.desc || "")) + " " + (e.date || "") + " " + e.year + "년 " + e.year + "年").toLowerCase();
     return terms.some(t => text.includes(t));
   });
   if (newestFirst) list = [...list].reverse();
@@ -1077,12 +1449,12 @@ function render(){
   const eraOf = y => ERAS.find(e => +y >= e.from && +y <= e.to);
   const eraHTML = e => `
     <section class="era">
-      <div class="era-top mono"><span>Phase ${e.no}</span><span>균열 ${e.span}</span><span>${e.from}${e.to > e.from ? " — " + Math.min(e.to, +years[years.length - 1]) : ""}</span></div>
+      <div class="era-top mono"><span>Phase ${e.no}</span><span>${tr("균열", "亀裂")} ${e.span}</span><span>${e.from}${e.to > e.from ? " — " + Math.min(e.to, +years[years.length - 1]) : ""}</span></div>
       <div class="era-main">
         <h2 class="era-en">${e.en}</h2>
         <div class="era-txt"><b>${e.ko}</b><p>${e.desc}</p></div>
       </div>
-      ${e.alert ? `<div class="alert"><div class="alert-h"><span class="mono">Now · 8년차</span><b>STATUS ALERT</b></div>
+      ${e.alert ? `<div class="alert"><div class="alert-h"><span class="mono">Now · ${tr("8년차", "8年目")}</span><b>STATUS ALERT</b></div>
         <div class="alert-tags">${e.alert.map(a => `<span>${a}</span>`).join("")}</div></div>` : ""}
     </section>`;
   let prevEra = null;
@@ -1093,7 +1465,7 @@ function render(){
     return pre + `
     <section class="group" data-year="${g.name}">
       <div class="group-head">
-        <span class="deco l">${+g.name - 2028 ? "균열 " + (+g.name - 2028) + "년차" : "균열 원년"}</span>
+        <span class="deco l">${+g.name - 2028 ? tr("균열 " + (+g.name - 2028) + "년차", "亀裂 " + (+g.name - 2028) + "年目") : tr("균열 원년", "亀裂 元年")}</span>
         <span class="deco r">${g.items.length.toString().padStart(2, "0")} ENTRIES</span>
         <span class="yr${gi % 2 ? " alt" : ""}">${g.name}</span>
         <span class="meta mono">
@@ -1107,15 +1479,15 @@ function render(){
             <span class="node n-${e.tag}"><i></i></span>
             <div class="meta mono">
               ${e.date ? `<span class="when">${e.date}</span>` : ""}
-              ${e.tag ? `<span class="tag">${sym(e.tag)} ${e.tag}</span>` : ""}
-              ${e.guess ? `<span class="gs">추정</span>` : ""}
+              ${e.tag ? `<span class="tag">${sym(e.tag)} ${tagName(e.tag)}</span>` : ""}
+              ${e.guess ? `<span class="gs">${tr("추정", "推定")}</span>` : ""}
             </div>
             <h3>${e.title}</h3>
             ${e.desc || e.link ? `<div><div class="body">
               ${e.desc ? `<p class="desc">${e.desc}</p>` : ""}
               ${e.link ? `<a class="more" href="${e.link}" target="_blank" rel="noopener">LINK ↗</a>` : ""}
             </div></div>` : ""}
-            ${e.spoiler ? `<p class="spoil-label mono">■ Classified — 눌러서 열람</p>` : ""}
+            ${e.spoiler ? `<p class="spoil-label mono">■ Classified — ${tr("눌러서 열람", "タップして閲覧")}</p>` : ""}
           </article>`).join("")}
       </div></div></div>
     </section>`; }).join("");
@@ -1136,16 +1508,16 @@ function render(){
 if (TODO.length) {
   $("#todo").innerHTML = `
     <div class="sec-head"><h2>Unverified</h2><span class="mono">Doc. TMS-ARC-UNV · ${String(TODO.length).padStart(2, "0")} Files</span></div>
-    <div class="unv-meta mono"><span>발신 / THEMIS 기록관리국</span><span>분류 / 연대 미확인</span><span>등급 / 내부 열람</span></div>
-    <div class="unv-row unv-th mono"><span>No.</span><span>대상</span><span>미확인 사항</span><span>상태</span></div>
+    <div class="unv-meta mono">${tr("<span>발신 / THEMIS 기록관리국</span><span>분류 / 연대 미확인</span><span>등급 / 내부 열람</span>", "<span>発信 / THEMIS記録管理局</span><span>分類 / 年代未確認</span><span>等級 / 内部閲覧</span>")}</div>
+    <div class="unv-row unv-th mono"><span>No.</span><span>${tr("대상", "対象")}</span><span>${tr("미확인 사항", "未確認事項")}</span><span>${tr("상태", "状態")}</span></div>
     ${TODO.map(([who, what, st], i) => `
-      <div class="unv-row ${st === "열람 불가" ? "sealed" : ""}">
+      <div class="unv-row ${st === "열람 불가" || st === "閲覧不可" ? "sealed" : ""}">
         <span class="mono">UNV-${String(i + 1).padStart(3, "0")}</span>
         <span class="who">${who}</span>
         <span class="what">${what}</span>
-        ${st ? `<span class="st mono${st === "조회 요청" ? " wait" : ""}">${st}</span>` : `<span></span>`}
+        ${st ? `<span class="st mono${st === "조회 요청" || st === "照会依頼" ? " wait" : ""}">${st}</span>` : `<span></span>`}
       </div>`).join("")}
-    <p class="unv-note">※ 본 목록은 THEMIS 기록 보관 규정에 따라 <b>미확인</b>으로 분류된 대상입니다. 기록이 확인되는 대로 연표에 등재됩니다.</p>`;
+    <p class="unv-note">${tr("※ 본 목록은 THEMIS 기록 보관 규정에 따라 <b>미확인</b>으로 분류된 대상입니다. 기록이 확인되는 대로 연표에 등재됩니다.", "※本リストは、THEMIS記録保管規定に基づき<b>未確認</b>に分類された対象です。記録が確認され次第、年表に掲載されます。")}</p>`;
 }
 
 // 인물 목록
@@ -1156,8 +1528,8 @@ $("#roster").innerHTML = `
     <h5 class="mono"><i>${String(i + 1).padStart(2, "0")} /</i>${group}</h5>
     <div class="grid">${arr.map(([c, r, d, url, safe], k) => `
       <div class="ch" style="animation-delay:${Math.min(k * 30, 400)}ms">
-        <button data-c="${c}" title="${c} 연혁만 보기"><b>${c}</b>${EN[c] ? `<span class="en">${EN[c]}</span>` : ""}${r ? `<small>${r}</small>` : ""}${d ? `<div class="dt">${d}</div>` : ""}</button>
-        ${url || safe ? `<div class="links">${url ? `<a class="chat" href="${url}" target="_blank" rel="noopener" title="${c} 캐릭터 챗 열기">CHAT<span>↗</span></a>` : ""}${safe ? `<a class="chat safe" href="${safe}" target="_blank" rel="noopener" title="${c} 세이프티 버전 열기">SAFE<span>↗</span></a>` : ""}</div>` : ""}
+        <button data-c="${c}" title="${c}${tr(" 연혁만 보기", "の年表だけ見る")}"><b>${c}</b>${IS_JA && JA.READ[c] ? `<span class="rd">（${JA.READ[c]}）</span>` : ""}${EN[c] ? `<span class="en">${EN[c]}</span>` : ""}${r ? `<small>${r}</small>` : ""}${d ? `<div class="dt">${d}</div>` : ""}</button>
+        ${url || safe ? `<div class="links">${url ? `<a class="chat" href="${url}" target="_blank" rel="noopener" title="${c}${tr(" 캐릭터 챗 열기", "のキャラクターチャットを開く")}">CHAT<span>↗</span></a>` : ""}${safe ? `<a class="chat safe" href="${safe}" target="_blank" rel="noopener" title="${c}${tr(" 세이프티 버전 열기", "のセーフティ版を開く")}">SAFE<span>↗</span></a>` : ""}</div>` : ""}
       </div>`).join("")}
     </div>`).join("")}
   </div></div>`;
@@ -1217,14 +1589,14 @@ $("#order").onclick = () => {
   newestFirst = !newestFirst;
   const btn = $("#order");
   btn.classList.toggle("flip", newestFirst);
-  btn.querySelector(".lbl").textContent = newestFirst ? "최신 순" : "오래된 순";
+  btn.querySelector(".lbl").textContent = newestFirst ? tr("최신 순", "新しい順") : tr("오래된 순", "古い順");
   swapRender();
 };
 $("#fold").onclick = () => {
   const gs = document.querySelectorAll(".group");
   const closeAll = [...gs].some(g => !g.classList.contains("closed"));
   gs.forEach(g => g.classList.toggle("closed", closeAll));
-  $("#fold").textContent = closeAll ? "모두 펼치기" : "모두 접기";
+  $("#fold").textContent = closeAll ? tr("모두 펼치기", "すべて開く") : tr("모두 접기", "すべて閉じる");
 };
 addEventListener("scroll", () => $("#toTop").classList.toggle("show", scrollY > 700));
 $("#toTop").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
@@ -1237,8 +1609,8 @@ function buildSpy(){
     const y = g.dataset.year, er = ERAS.find(e => +y >= e.from && +y <= e.to);
     return `<button class="spy-item" data-t="y-${y}"><b>${y}</b><small>${er ? er.no + " " + er.en : ""}${YEAR_NOTE[y] ? `<span class="nt">${YEAR_NOTE[y]}</span>` : ""}</small></button>`;
   });
-  if (TODO.length) items.push(`<button class="spy-item sec" data-t="todo"><b>Unverified</b><small>미확인 기록</small></button>`);
-  items.push(`<button class="spy-item sec" data-t="roster"><b>Characters</b><small>인물 목록</small></button>`);
+  if (TODO.length) items.push(`<button class="spy-item sec" data-t="todo"><b>Unverified</b><small>${tr("미확인 기록", "未確認記録")}</small></button>`);
+  items.push(`<button class="spy-item sec" data-t="roster"><b>Characters</b><small>${tr("인물 목록", "登場人物一覧")}</small></button>`);
   track.innerHTML = items.join("");
   track.querySelectorAll(".spy-item").forEach(b => b.onclick = () => {
     const t = b.dataset.t;
@@ -1278,7 +1650,7 @@ render();
   .ntc-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);
             padding:12px 18px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
   .ntc-body{padding:20px 18px 6px}
-  .ntc-body h3{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-weight:500;font-size:24px;letter-spacing:-.02em;line-height:1.2;margin-bottom:14px}
+  .ntc-body h3{font-family:"Space Grotesk",var(--kr),sans-serif;font-weight:500;font-size:24px;letter-spacing:-.02em;line-height:1.2;margin-bottom:14px}
   .ntc-body ol{list-style:none;counter-reset:n;border-top:1px solid var(--hair)}
   .ntc-body li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;padding:10px 0;border-bottom:1px solid var(--hair);
                font-size:13.5px;line-height:1.6}
@@ -1311,6 +1683,16 @@ render();
 <script>
 (function () {
   var K = "themis-notice-v1", box = document.getElementById("ntc");
+  if (IS_JA) {
+    document.getElementById("ntcTitle").textContent = "非公式ファンサイトのご案内";
+    box.querySelector("ol").innerHTML =
+      '<li><span>このサイトは、Crack（クラック）のAIチャット作品<b>『THEMIS』</b>シリーズの年表をまとめた<b>非公式ファンサイト</b>です。THEMIS制作陣とは関係のないファン創作物です。</span></li>' +
+      '<li><span>作品内の記録を集めて整理していますが、<b>100%正確ではない場合があります。</b>推定で入れた項目は別途表示しています。</span></li>' +
+      '<li><span>設定は<b>原作チャットと制作者の方々の回答</b>を基準にしています。誤りを見つけた場合はお知らせください。</span></li>' +
+      '<li><span>日本語版は<b>有志による非公式翻訳</b>です。公式の日本語表記がない名前は、仮の表記を使用しています。</span></li>';
+    document.getElementById("ntcHide").textContent = "今後表示しない";
+    document.getElementById("ntcOk").textContent = "確認";
+  }
   function open() { box.classList.add("on"); document.getElementById("ntcOk").focus(); }
   function close(forever) {
     box.classList.remove("on");
