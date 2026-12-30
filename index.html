@@ -231,17 +231,17 @@ const CHARS = {
     ["뱅가드","데이비드 하트","티탄 보레아스","https://share.crack.wrtn.ai/7ugcka","https://share.crack.wrtn.ai/p8hbrri"],
     ["넬","카즈마","타르타로스 타나토스","https://share.crack.wrtn.ai/7ugcka","https://share.crack.wrtn.ai/p8hbrri"],
     ["베놈","강독무","타르타로스 티폰","https://share.crack.wrtn.ai/0st8oew"],
-    ["풀멘","기태온","올림포스 제우스","https://share.crack.wrtn.ai/535jk6u"]
+    ["풀멘","기태온","올림포스 제우스","https://share.crack.wrtn.ai/535jk6u","",[["CHAT","https://share.crack.wrtn.ai/ac6za77"]]]
   ],
   "센티넬 · PHALANX": [
     ["헤일로","윤제이","티탄 헬리오스","https://share.crack.wrtn.ai/yxf9i6"],
     ["카산","송요한","올림포스 아폴론","https://share.crack.wrtn.ai/45m4hq"],
     ["이온","서태윤","티탄 오케아노스","https://share.crack.wrtn.ai/45m4hq"],
     ["모르페오","이현강","타르타로스 헤카테","https://share.crack.wrtn.ai/45m4hq"],
-    ["샌즈","서은결","크세노스 엔네아드 · 세트","https://share.crack.wrtn.ai/2s7bzo"]
+    ["샌즈","서은결","크세노스 엔네아드 · 세트","https://share.crack.wrtn.ai/2s7bzo","",[["CHAT","https://share.crack.wrtn.ai/ac6za77"]]]
   ],
   "가이드 · MUSE": [
-    ["헤로인","주지호","타르타로스 히프노스","https://share.crack.wrtn.ai/3q7fwr"],
+    ["헤로인","주지호","타르타로스 히프노스","https://share.crack.wrtn.ai/3q7fwr","",[["CHAT","https://share.crack.wrtn.ai/ac6za77"]]],
     ["루멘","라키안 아스테어","티탄 히메로스","https://share.crack.wrtn.ai/7ugcka","https://share.crack.wrtn.ai/p8hbrri"],
     ["피피","필리포 피오레","올림포스 헤스티아","https://share.crack.wrtn.ai/7ugcka","https://share.crack.wrtn.ai/gov6s1"],
     ["윙크","김민성","올림포스 헤르메스","https://share.crack.wrtn.ai/ac6za77"]
@@ -533,6 +533,8 @@ const JA = {
   },
   /* 한자 코드네임 읽는 법 (인물 목록에 같이 표시) */
   READ: { "海牙": "シートゥース", "刀蚕": "アイアン・コクーン" },
+  /* 인물 카드의 추가 작품 칩 이름 */
+  WORKS: { "그 녀석들": "あいつら" },
 
   /* 한국어 제목 → [일본어 제목, 일본어 설명] */
   EVENTS: {
@@ -785,6 +787,7 @@ const toLangName = n => IS_JA ? (KO2JA[n] || n) : (JA2KO[n] || n);   // 저장�
       const n = JA.NAMES[c[0]], out = [...c];
       if (n) { out[0] = n[0]; out[1] = n[1]; }
       if (out[2]) out[2] = rep(out[2], JA.DEITY);
+      if (out[5]) out[5] = out[5].map(([lb, u]) => [JA.WORKS[lb] || lb, u]);
       if (EN[c[0]]) newEN[out[0]] = EN[c[0]];
       return out;
     });
@@ -1558,10 +1561,10 @@ $("#roster").innerHTML = `
   <div class="fold"><div class="fold-in">
   ${Object.entries(CHARS).map(([group, arr], i) => `
     <h5 class="mono"><i>${String(i + 1).padStart(2, "0")} /</i>${group}</h5>
-    <div class="grid">${arr.map(([c, r, d, url, safe], k) => `
+    <div class="grid">${arr.map(([c, r, d, url, safe, more], k) => `
       <div class="ch" style="animation-delay:${Math.min(k * 30, 400)}ms">
         <button data-c="${c}" title="${c}${tr(" 연혁만 보기", "の年表だけ見る")}"><b>${c}</b>${IS_JA && JA.READ[c] ? `<span class="rd">（${JA.READ[c]}）</span>` : ""}${EN[c] ? `<span class="en">${EN[c]}</span>` : ""}${r ? `<small>${r}</small>` : ""}${d ? `<div class="dt">${d}</div>` : ""}</button>
-        ${url || safe ? `<div class="links">${url ? `<a class="chat" href="${url}" target="_blank" rel="noopener" title="${c}${tr(" 캐릭터 챗 열기", "のキャラクターチャットを開く")}">CHAT<span>↗</span></a>` : ""}${safe ? `<a class="chat safe" href="${safe}" target="_blank" rel="noopener" title="${c}${tr(" 세이프티 버전 열기", "のセーフティ版を開く")}">SAFE<span>↗</span></a>` : ""}</div>` : ""}
+        ${url || safe || more ? `<div class="links">${url ? `<a class="chat" href="${url}" target="_blank" rel="noopener" title="${c}${tr(" 캐릭터 챗 열기", "のキャラクターチャットを開く")}">CHAT<span>↗</span></a>` : ""}${safe ? `<a class="chat safe" href="${safe}" target="_blank" rel="noopener" title="${c}${tr(" 세이프티 버전 열기", "のセーフティ版を開く")}">SAFE<span>↗</span></a>` : ""}${(more || []).map(([lb, u]) => `<a class="chat" href="${u}" target="_blank" rel="noopener" title="${c}${tr(" 캐릭터 챗 열기", "のキャラクターチャットを開く")}">${lb}<span>↗</span></a>`).join("")}</div>` : ""}
       </div>`).join("")}
     </div>`).join("")}
   </div></div>`;
